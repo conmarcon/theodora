@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Theodora Info</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; }
+        body {
+            margin: 0; padding: 20px; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto;
+            background: linear-gradient(180deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            background-attachment: fixed; color: white; display: flex; justify-content: center;
+        }
+        .card {
+            width: 100%; max-width: 360px; background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px; padding: 25px; border: 1px solid rgba(255,255,255,0.2);
+            text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .flags-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 20px; }
+        .flag-btn { font-size: 32px; cursor: pointer; filter: grayscale(0.9); transition: 0.3s; padding: 5px; -webkit-tap-highlight-color: transparent; }
+        .flag-btn.active { filter: grayscale(0); transform: scale(1.15); border-bottom: 2px solid var(--gold); }
+        
+        h1 { color: var(--gold); letter-spacing: 3px; margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-size: 2.2rem; }
+        .intro {
+            background: rgba(0,0,0,0.4); padding: 18px; border-radius: 15px;
+            border-left: 5px solid var(--gold); font-style: italic; text-align: left;
+            line-height: 1.6; margin-bottom: 25px; font-size: 0.95rem;
+        }
+        .menu-btn {
+            background: rgba(255,255,255,0.1); width: 100%; border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 16px; margin-bottom: 12px; border-radius: 15px; color: white;
+            font-weight: bold; font-size: 1rem; cursor: pointer; display: flex;
+            align-items: center; gap: 12px; outline: none; -webkit-tap-highlight-color: transparent;
+        }
+        .menu-btn i, .menu-btn span { pointer-events: none; }
+
+        #overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); z-index: 99999; justify-content: center; align-items: center;
+        }
+        .popup {
+            background: white; color: #222; width: 88%; max-width: 320px;
+            border-radius: 20px; overflow: hidden; position: relative;
+        }
+        .p-head { background: linear-gradient(to right, #1a2a6c, #801313); color: white; padding: 18px; font-weight: bold; }
+        .p-text { padding: 25px; line-height: 1.7; font-size: 1.05rem; }
+        .close-x { position: absolute; top: 10px; right: 15px; color: white; font-size: 35px; cursor: pointer; line-height: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="flags-row">
+            <div class="flag-btn active" data-l="el">🇬🇷</div>
+            <div class="flag-btn" data-l="en">🇬🇧</div>
+            <div class="flag-btn" data-l="fr">🇫🇷</div>
+            <div class="flag-btn" data-l="de">🇩🇪</div>
+        </div>
+
+        <h1 id="n-val">ΘΕΟΔΩΡΑ</h1>
+        <div id="i-val" class="intro">"Θεοδώρα: Το δώρο του Θεού. Ένα όνομα που κουβαλά τη δύναμη της αυτοκρατορικής ιστορίας και την ευλογία μιας φωτεινής ύπαρξης."</div>
+
+        <button class="menu-btn" data-i="0"><i class="fas fa-scroll"></i> <span id="b0">Ετυμολογία & Σημασία</span></button>
+        <button class="menu-btn" data-i="1"><i class="fas fa-crown"></i> <span id="b1">Ιστορική Αύρα</span></button>
+        <button class="menu-btn" data-i="2"><i class="fas fa-cross"></i> <span id="b2">Θρησκευτική Παράδοση</span></button>
+        <button class="menu-btn" data-i="3"><i class="fas fa-sparkles"></i> <span id="b3">Προσωπικότητα</span></button>
+    </div>
+
+    <div id="overlay">
+        <div class="popup">
+            <div class="close-x">&times;</div>
+            <div id="p-t" class="p-head"></div>
+            <div id="p-d" class="p-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const repo = {
+            el: { n: "ΘΕΟΔΩΡΑ", i: '"Θεοδώρα: Το δώρο του Θεού. Ένα όνομα που κουβαλά τη δύναμη της αυτοκρατορικής ιστορίας και την ευλογία μιας φωτεινής ύπαρξης."', b: ["Ετυμολογία & Σημασία", "Ιστορική Αύρα", "Θρησκευτική Παράδοση", "Προσωπικότητα"], d: ["Προέρχεται από τις λέξεις \'Θεός\' και \'δώρα\'. Σημαίνει την πολύτιμη ύπαρξη που προσφέρθηκε ως θείο δώρο.", "Ταυτισμένο με τη Βυζαντινή Αυτοκράτειρα Θεοδώρα, το όνομα συμβολίζει την οξυδέρκεια, τη δύναμη και την κοινωνική δικαιοσύνη.", "Η Αγία Θεοδώρα η Αυγούστα είναι η αναστηλώτρια των εικόνων, συμβολίζοντας την πίστη, την πνευματική νίκη και την αποφασιστικότητα.", "Μια Θεοδώρα διακρίνεται για την αρχοντιά της, την ισχυρή της προσωπικότητα και την ικανότητά της να καθοδηγεί με σοφία και δικαιοσύνη."] },
+            en: { n: "THEODORA", i: '"Theodora: The gift of God. A name carrying the power of imperial history and the blessing of a radiant existence."', b: ["Etymology & Meaning", "Historical Aura", "Religious Tradition", "Personality"], d: ["Derived from the Greek words \'Theos\' (God) and \'dora\' (gifts). It means the precious one given as a divine gift.", "Identified with the Byzantine Empress Theodora, the name symbolizes intelligence, strength, and social justice.", "Saint Theodora the Empress is known for restoring the icons, symbolizing faith, spiritual victory, and decisiveness.", "A Theodora is known for her nobility, her strong personality, and her ability to lead with wisdom and fairness."] },
+            fr: { n: "THEODORA", i: '"Theodora : le don de Dieu. Un nom portant la puissance de l\'histoire impériale et la bénédiction d\'une existence lumineuse."', b: ["Étymologie", "Aura Historique", "Tradition Religieuse", "Personnalité"], d: ["Vient des mots grecs \'Theos\' (Dieu) et \'dora\' (dons). Signifie l\'être précieux offert par la divinité.", "Associé à l\'impératrice byzantine Théodora, ce nom symbolise la perspicacité, le pouvoir et la justice sociale.", "Sainte Théodora l\'Augusta incarne la foi, la victoire spirituelle και la détermination à travers les âges.", "Theodora se distingue par sa noblesse, sa forte personnalité και sa capacité à guider avec sagesse."] },
+            de: { n: "THEODORA", i: '"Theodora: Das Geschenk Gottes. Ein Name, der die Kraft der kaiserlichen Geschichte und den Segen eines lichtvollen Wesens trägt."', b: ["Etymologie", "Historische Aura", "Tradition", "Persönlichkeit"], d: ["Abgeleitet von den griechischen Wörtern \'Theos\' (Gott) und \'dora\' (Geschenke). Es bedeutet das göttliche Geschenk.", "In Verbindung mit der byzantinischen Kaiserin Theodora steht der Name für Intelligenz, Macht und soziale Gerechtigkeit.", "Die heilige Kaiserin Theodora symbolisiert Glauben, geistigen Sieg und unerschütterliche Entschlossenheit.", "Eine Theodora zeichnet sich durch ihre Würde, ihre starke Persönlichkeit und ihre weise Führungskraft aus."] }
+        };
+
+        let activeL = 'el';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const view = document.getElementById('overlay');
+
+            document.addEventListener('click', (e) => {
+                const f = e.target.closest('.flag-btn');
+                const m = e.target.closest('.menu-btn');
+                const c = e.target.closest('.close-x') || e.target === view;
+
+                if (f) {
+                    activeL = f.getAttribute('data-l');
+                    document.querySelectorAll('.flag-btn').forEach(el => el.classList.remove('active'));
+                    f.classList.add('active');
+                    document.getElementById('n-val').innerText = repo[activeL].n;
+                    document.getElementById('i-val').innerText = repo[activeL].i;
+                    for(let k=0; k<4; k++) document.getElementById('b'+k).innerText = repo[activeL].b[k];
+                }
+                
+                if (m) {
+                    const idx = m.getAttribute('data-i');
+                    document.getElementById('p-t').innerText = repo[activeL].b[idx];
+                    document.getElementById('p-d').innerText = repo[activeL].d[idx];
+                    view.style.display = 'flex';
+                }
+                
+                if (c) view.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
